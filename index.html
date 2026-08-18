@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林阿婆 CEO | 團購行銷冠軍個人名片</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Noto Sans TC & Fredoka -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        warmBg: '#FDFBF7',
+                        warmCard: '#FFFFFF',
+                        warmPrimary: '#E07A5F',
+                        warmPrimaryHover: '#D0694E',
+                        warmSecondary: '#F2CC8F',
+                        warmAccent: '#F4A261',
+                        warmDark: '#3D405B',
+                        warmText: '#5C544D',
+                        warmSoftPink: '#FCEADE'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                        rounded: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'warm': '0 10px 30px -5px rgba(224, 122, 95, 0.15), 0 4px 12px -2px rgba(61, 64, 91, 0.05)',
+                        'glow': '0 0 20px rgba(244, 162, 97, 0.3)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FDFBF7;
+            background-image: 
+                radial-gradient(#F2CC8F 0.75px, transparent 0.75px), 
+                radial-gradient(#E07A5F 0.75px, #FDFBF7 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            font-family: 'Noto Sans TC', sans-serif;
+            color: #5C544D;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Soft Pulse */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+        }
+        .animate-soft-pulse {
+            animation: softPulse 2.5s ease-in-out infinite;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FDFBF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F2CC8F;
+            border-radius: 10px;
+        }
+
+        /* Floating Heart particle style */
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            animation: moveHeart 1.5s ease-out forwards;
+            z-index: 50;
+        }
+        @keyframes moveHeart {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-8 relative overflow-x-hidden">
+
+    <!-- Background Ambient Glows -->
+    <div class="fixed -top-20 -left-20 w-80 h-80 bg-warmSecondary/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="fixed -bottom-20 -right-20 w-96 h-96 bg-warmSoftPink rounded-full blur-3xl pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <main class="w-full max-w-md bg-white/90 backdrop-blur-md rounded-3xl shadow-warm border border-amber-100/60 overflow-hidden relative transition-all duration-300">
+        
+        <!-- Header Banner & Warm Decoration -->
+        <div class="h-32 bg-gradient-to-r from-warmSecondary via-amber-200 to-warmSoftPink relative overflow-hidden flex items-center justify-center">
+            <!-- Decorative Pattern -->
+            <div class="absolute inset-0 opacity-20 bg-[radial-gradient(#E07A5F_1px,transparent_1px)] [background-size:12px_12px]"></div>
+            <p class="text-xs font-medium tracking-widest text-warmDark/60 bg-white/50 backdrop-blur-sm px-3 py-1 rounded-full uppercase">
+                ✨ 嚴選好物 ‧ 溫心傳遞 ✨
+            </p>
+        </div>
+
+        <!-- Profile Avatar & Title Section -->
+        <div class="px-6 pb-6 text-center relative -mt-16">
+            <!-- Avatar Outer Ring -->
+            <div class="relative inline-block">
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-white shadow-md relative z-10 mx-auto">
+                    <!-- Profile Photo -->
+                    <div class="w-full h-full rounded-full bg-gradient-to-tr from-warmSoftPink to-amber-100 flex items-center justify-center border-2 border-warmPrimary/20 overflow-hidden">
+                        <img src="https://0615fen-bot.github.io/fen/0818.jpg" 
+                             alt="林阿婆 CEO 大頭照" 
+                             class="w-full h-full object-cover rounded-full" 
+                             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+                        <svg class="w-20 h-20 text-warmPrimary/80 hidden" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/>
+                        </svg>
+                    </div>
+                </div>
+                <!-- Crown / Champion Badge -->
+                <div class="absolute bottom-1 right-1 z-20 bg-amber-400 text-warmDark text-xs font-bold px-2.5 py-1 rounded-full shadow-sm flex items-center gap-1 border border-white animate-soft-pulse">
+                    <span>🏆 團購冠軍</span>
+                </div>
+            </div>
+
+            <!-- Name and Title -->
+            <h1 class="text-2xl sm:text-3xl font-bold text-warmDark mt-3 tracking-wide">林阿婆</h1>
+            <div class="inline-flex items-center gap-2 mt-1 px-3 py-0.5 bg-amber-50 text-warmPrimary rounded-full text-sm font-semibold border border-amber-200/50">
+                <i class="fa-solid fa-crown text-xs"></i>
+                <span>CEO ｜ 團購行銷冠軍</span>
+            </div>
+
+            <!-- Extended Warm Bio Section -->
+            <div class="mt-5 p-4 bg-amber-50/50 rounded-2xl border border-amber-100 text-left relative">
+                <i class="fa-solid fa-quote-left text-amber-300/40 text-3xl absolute top-2 left-3"></i>
+                <p class="text-sm text-warmText leading-relaxed relative z-10 pl-2">
+                    嗨！我是林阿婆。從傳統市場的親切問候，到數位的團購狂潮，我始終堅持用對食材與好物的熱情，為大家嚴選全台最溫暖、最道地的優質產品。憑藉多年的誠信與熱忱，很榮幸能拿下團購行銷冠軍！對我來說，團購不只是買東西，更是傳遞幸福的方式。好東西就是要和好朋友分享，讓我們一起把生活的每一份美好，送到每個溫暖的家！
+                </p>
+            </div>
+
+            <!-- Social Media Icons Section -->
+            <div class="mt-6">
+                <p class="text-xs font-medium text-warmDark/60 mb-3 tracking-wider">一鍵追蹤阿婆的最新團購動態</p>
+                <div class="grid grid-cols-3 gap-3">
+                    <!-- Facebook -->
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col items-center justify-center p-3 rounded-2xl bg-blue-50/80 hover:bg-blue-600 border border-blue-100 hover:border-blue-600 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                        <i class="fa-brands fa-facebook text-2xl text-blue-600 group-hover:text-white transition-colors"></i>
+                        <span class="text-xs font-medium text-blue-900 group-hover:text-white mt-1.5 transition-colors">Facebook</span>
+                    </a>
+                    <!-- Instagram -->
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col items-center justify-center p-3 rounded-2xl bg-rose-50/80 hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 border border-rose-100 hover:border-transparent transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                        <i class="fa-brands fa-instagram text-2xl text-rose-500 group-hover:text-white transition-colors"></i>
+                        <span class="text-xs font-medium text-rose-900 group-hover:text-white mt-1.5 transition-colors">Instagram</span>
+                    </a>
+                    <!-- YouTube -->
+                    <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" 
+                       class="group flex flex-col items-center justify-center p-3 rounded-2xl bg-red-50/80 hover:bg-red-600 border border-red-100 hover:border-red-600 transition-all duration-300 shadow-sm hover:shadow-md hover:-translate-y-0.5">
+                        <i class="fa-brands fa-youtube text-2xl text-red-600 group-hover:text-white transition-colors"></i>
+                        <span class="text-xs font-medium text-red-900 group-hover:text-white mt-1.5 transition-colors">YouTube</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Action Buttons Section -->
+            <div class="mt-6 space-y-3">
+                <!-- Add to Contacts vCard -->
+                <button onclick="downloadVCard()" 
+                        class="w-full py-3 px-4 bg-gradient-to-r from-warmPrimary to-warmAccent hover:from-warmPrimaryHover hover:to-amber-600 text-white font-semibold rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 group">
+                    <i class="fa-solid fa-address-card text-lg group-hover:scale-110 transition-transform"></i>
+                    <span>將林阿婆加入通訊錄 (vCard)</span>
+                </button>
+
+                <!-- Secondary Actions Row -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button onclick="openQRModal()" 
+                            class="py-2.5 px-3 bg-amber-50 hover:bg-amber-100 text-warmDark font-medium text-sm rounded-xl border border-amber-200 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-qrcode text-warmPrimary"></i>
+                        <span>展示 QR Code</span>
+                    </button>
+                    <button onclick="shareCard()" 
+                            class="py-2.5 px-3 bg-amber-50 hover:bg-amber-100 text-warmDark font-medium text-sm rounded-xl border border-amber-200 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-share-nodes text-warmPrimary"></i>
+                        <span>分享名片</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="mt-6 pt-5 border-t border-amber-100/80 grid grid-cols-3 gap-2 text-center">
+                <div class="p-2 rounded-xl bg-amber-50/40">
+                    <div class="text-lg font-bold text-warmPrimary font-rounded">100+</div>
+                    <div class="text-[11px] text-warmDark/70 mt-0.5">合作嚴選品牌</div>
+                </div>
+                <div class="p-2 rounded-xl bg-amber-50/40">
+                    <div class="text-lg font-bold text-warmPrimary font-rounded">10萬+</div>
+                    <div class="text-[11px] text-warmDark/70 mt-0.5">滿意團員人數</div>
+                </div>
+                <div class="p-2 rounded-xl bg-amber-50/40">
+                    <div class="text-lg font-bold text-warmPrimary font-rounded">99%</div>
+                    <div class="text-[11px] text-warmDark/70 mt-0.5">溫馨好評率</div>
+                </div>
+            </div>
+
+            <!-- Recommended Picks Preview -->
+            <div class="mt-6 text-left">
+                <div class="flex items-center justify-between mb-3">
+                    <h3 class="text-sm font-bold text-warmDark flex items-center gap-1.5">
+                        <i class="fa-solid fa-basket-shopping text-warmPrimary"></i>
+                        <span>阿婆本週嚴選好物</span>
+                    </h3>
+                    <span class="text-xs text-warmPrimary font-medium">看更多 &gt;</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <div class="p-3 bg-white rounded-xl border border-amber-100 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 text-lg flex-shrink-0">
+                            🍊
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <h4 class="text-xs font-bold text-warmDark truncate">小農產地直攻 ‧ 爆汁蜜柑禮盒</h4>
+                            <p class="text-[11px] text-warmDark/60 truncate">溫暖陽光滋養，甜度高達14度</p>
+                        </div>
+                        <span class="text-xs font-bold text-warmPrimary bg-rose-50 px-2 py-1 rounded-md flex-shrink-0">開團中</span>
+                    </div>
+
+                    <div class="p-3 bg-white rounded-xl border border-amber-100 shadow-sm flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center text-amber-700 text-lg flex-shrink-0">
+                            🍡
+                        </div>
+                        <div class="flex-grow min-w-0">
+                            <h4 class="text-xs font-bold text-warmDark truncate">古法手作 ‧ 阿婆花生黑糖麻糬</h4>
+                            <p class="text-[11px] text-warmDark/60 truncate">傳統老工藝，Q彈不黏牙</p>
+                        </div>
+                        <span class="text-xs font-bold text-warmPrimary bg-rose-50 px-2 py-1 rounded-md flex-shrink-0">開團中</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Heart Counter Button -->
+            <div class="mt-6 pt-4 border-t border-amber-100 flex flex-col items-center">
+                <button id="likeBtn" onclick="sendLove(event)" 
+                        class="px-5 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-full text-xs font-bold border border-rose-200/60 transition-all flex items-center gap-2 shadow-sm active:scale-95">
+                    <i class="fa-solid fa-heart text-rose-500 animate-pulse"></i>
+                    <span>給阿婆點個讚 ❤️ (<span id="loveCount">1,288</span>)</span>
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Card Footer -->
+        <div class="bg-amber-50/80 px-6 py-4 text-center border-t border-amber-100">
+            <p class="text-xs text-warmDark/50">
+                © 2026 林阿婆團購嚴選 ｜ 用溫度嚴選每一件好物
+            </p>
+        </div>
+    </main>
+
+    <!-- QR Code Modal -->
+    <div id="qrModal" class="fixed inset-0 bg-warmDark/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl p-6 max-w-xs w-full text-center shadow-2xl relative border border-amber-100 transform transition-all">
+            <button onclick="closeQRModal()" class="absolute top-4 right-4 w-8 h-8 bg-amber-50 hover:bg-amber-100 text-warmDark rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <h3 class="text-lg font-bold text-warmDark mb-1">掃描 QR Code</h3>
+            <p class="text-xs text-warmDark/60 mb-4">保存或分享林阿婆的數位名片</p>
+
+            <div class="p-3 bg-amber-50 rounded-2xl inline-block mb-4 border border-amber-100 shadow-inner">
+                <div id="qrcode" class="flex justify-center"></div>
+            </div>
+
+            <p class="text-xs font-medium text-warmPrimary">✨ 掃一下，加入好物團購陣容 ✨</p>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-warmDark text-white text-xs px-4 py-2.5 rounded-full shadow-lg z-50 opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400" id="toastIcon"></i>
+        <span id="toastMsg">已成功複製名片連結！</span>
+    </div>
+
+    <script>
+        // Love Counter Logic
+        let loves = 1288;
+        function sendLove(e) {
+            loves++;
+            document.getElementById('loveCount').innerText = loves.toLocaleString();
+            
+            // Create floating heart particles
+            const button = e.currentTarget;
+            const rect = button.getBoundingClientRect();
+            
+            for(let i = 0; i < 3; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid fa-heart text-rose-500 heart-particle';
+                heart.style.left = (rect.left + rect.width / 2 + (Math.random() * 40 - 20)) + 'px';
+                heart.style.top = (rect.top + (Math.random() * 10)) + 'px';
+                heart.style.fontSize = (14 + Math.random() * 10) + 'px';
+                document.body.appendChild(heart);
+
+                setTimeout(() => {
+                    heart.remove();
+                }, 1500);
+            }
+
+            // Confetti effect on milestones
+            if (loves % 5 === 0 && window.confetti) {
+                confetti({
+                    particleCount: 25,
+                    spread: 60,
+                    origin: { y: 0.8 },
+                    colors: ['#E07A5F', '#F2CC8F', '#F4A261']
+                });
+            }
+        }
+
+        // vCard Download Generator
+        function downloadVCard() {
+            const vcardData = `BEGIN:VCARD
+VERSION:3.0
+FN:林阿婆
+TITLE:CEO | 團購行銷冠軍
+ORG:林阿婆嚴選團購
+NOTE:我是一名團購行銷冠軍，用對食材與好物的熱情，為大家嚴選全台最溫暖、最道地的優質產品。
+URL;TYPE=Facebook:https://facebook.com
+URL;TYPE=Instagram:https://instagram.com
+URL;TYPE=YouTube:https://youtube.com
+END:VCARD`;
+
+            const blob = new Blob([vcardData], { type: 'text/vcard;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', '林阿婆_CEO.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showToast('已開始下載林阿婆的名片檔 (vCard)！');
+        }
+
+        // Share Card Function
+        function shareCard() {
+            const currentUrl = window.location.href;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(currentUrl).then(() => {
+                    showToast('名片網址已複製到剪貼簿！');
+                }).catch(() => {
+                    fallbackCopyText(currentUrl);
+                });
+            } else {
+                fallbackCopyText(currentUrl);
+            }
+        }
+
+        function fallbackCopyText(text) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            showToast('名片網址已複製到剪貼簿！');
+        }
+
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            toastMsg.innerText = message;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        // QR Code Modal Handling
+        let qrGenerated = false;
+        function openQRModal() {
+            const modal = document.getElementById('qrModal');
+            modal.classList.remove('hidden');
+
+            if (!qrGenerated) {
+                new QRCode(document.getElementById("qrcode"), {
+                    text: window.location.href,
+                    width: 160,
+                    height: 160,
+                    colorDark : "#3D405B",
+                    colorLight : "#FFFFFF",
+                    correctLevel : QRCode.CorrectLevel.H
+                });
+                qrGenerated = true;
+            }
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModal').classList.add('hidden');
+        }
+
+        // Close Modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('qrModal');
+            if (event.target === modal) {
+                closeQRModal();
+            }
+        }
+    </script>
+</body>
+</html>
